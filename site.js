@@ -38,7 +38,7 @@
     const bands = D.bands.filter(b=>b.day===day);
     $('#bands').innerHTML = bands.map(b => `
       <button class="band" data-no="${b.no}">
-        <div class="ph"><img src="${b.img}" alt="${esc(b.name)}" style="object-position:${b.pos}" loading="lazy"></div>
+        <div class="ph${b.fit?` fit-${b.fit}`:``}"><img src="${b.img}" alt="${esc(b.name)}" style="object-position:${b.pos}${b.fit?`;object-fit:${b.fit};transform:none`:``}" loading="lazy"></div>
         <div class="tx">
           <div class="meta"><span class="t">${b.time}</span><span class="s">[ ${b.set} ]</span></div>
           <div class="no">場次 ${b.no} / 09</div>
@@ -57,7 +57,7 @@
         <ol class="sp-r">${bands.map(b=>`<li><span>${b.time.split(' ')[0]}</span>${esc(b.name)}</li>`).join('')}</ol>`;
     } else { sp.hidden = true; sp.innerHTML = ''; }
     const prog = D.program[day];
-    if ($('#sched')) $('#sched').innerHTML = `
+    $('#sched').innerHTML = `
       <h4><span>${d.date} ${d.zh} · 當日流程</span><span class="eyebrow">Program</span></h4>
       <ol>${prog.map(p => `<li class="${p[3]||''}"><span class="tm">${p[0]}</span><span class="pg"><b>${p[1]}</b><span>${p[2]}</span></span></li>`).join('')}</ol>`;
   }
@@ -77,7 +77,7 @@
       : `<h5>PERSONNEL · 樂團編制</h5><dl class="mem">${b.members.map(m=>`<div><dt>${m[0]}</dt><dd>${esc(m[1])}</dd></div>`).join('')}</dl>`;
     sheet.innerHTML = `
       <button class="close" data-close aria-label="關閉">✕</button>
-      <div class="hero-ph"><img src="${b.img}" alt="${esc(b.name)}" style="object-position:${b.pos}"></div>
+      <div class="hero-ph${b.fit?` fit-${b.fit}`:``}"><img src="${b.img}" alt="${esc(b.name)}" style="object-position:${b.pos}${b.fit?`;object-fit:${b.fit};transform:none`:``}"></div>
       <div class="body">
         <div class="tagrow"><span class="y">${d.date} ${d.dow} · ${b.time}</span><span>${b.set}</span><span>場次 ${b.no} / 09</span></div>
         <h3>${esc(b.name)}</h3>

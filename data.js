@@ -55,7 +55,7 @@ window.EVENT_DATA = {
     {
       no: '04', day: '0110', set: '下半場 · SET 2', time: '16:40 – 17:30',
       name: 'Kuljiyan 谷莉姎', en: '爵士五重奏 · Quintet', sub: '',
-      img: 'assets/b04.jpg', pos: 'center',
+      img: 'assets/b04c.jpg', pos: 'center', fit: 'contain',
       lead: '五種聲音，一個當下。讓音樂自由發生。',
       bio: [
         '由歌手 Kuljiyan 谷莉姎、長號手廖偉琇、鋼琴手黃煜傑、Bass 手黃得睿與鼓手王智加組成。以爵士為共同語言，在人聲與長號溫暖而富有表情的聲線之間，展開旋律、節奏與即興的對話。',
