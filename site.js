@@ -57,7 +57,7 @@
         <ol class="sp-r">${bands.map(b=>`<li><span>${b.time.split(' ')[0]}</span>${esc(b.name)}</li>`).join('')}</ol>`;
     } else { sp.hidden = true; sp.innerHTML = ''; }
     const prog = D.program[day];
-    $('#sched').innerHTML = `
+    if ($('#sched')) $('#sched').innerHTML = `
       <h4><span>${d.date} ${d.zh} · 當日流程</span><span class="eyebrow">Program</span></h4>
       <ol>${prog.map(p => `<li class="${p[3]||''}"><span class="tm">${p[0]}</span><span class="pg"><b>${p[1]}</b><span>${p[2]}</span></span></li>`).join('')}</ol>`;
   }
