@@ -493,3 +493,9 @@ footer .social-links a::after{content:"↗";font-size:13px;opacity:.7}
 .modal .hero-ph.fit-contain{aspect-ratio:auto!important;overflow:visible;padding:88px 5% 28px}
 .modal .hero-ph.fit-contain img{width:100%;height:auto!important;object-fit:contain!important;display:block;padding:0}
 @media(max-width:700px){.modal .hero-ph.fit-contain{padding:64px 12px 16px}}
+
+/* 依聲部列名單（大樂團）：名單獨佔一列，名字不換行 */
+.modal .cols.wide{grid-template-columns:1fr}
+.modal .cols.wide .mem div{grid-template-columns:120px 1fr}
+.modal .cols.wide .mem dd{white-space:nowrap}
+@media(max-width:640px){.modal .cols.wide .mem div{grid-template-columns:1fr;gap:2px}.modal .cols.wide .mem dd{white-space:normal}}

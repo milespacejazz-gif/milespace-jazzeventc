@@ -84,7 +84,7 @@
         <div class="en">${esc(b.en)}${b.sub ? ' · ' + esc(b.sub) : ''}</div>
         <p class="lead">${esc(b.lead)}</p>
         <div class="bio">${b.bio.map(p=> typeof p==='string' ? `<p>${esc(p)}</p>` : p.h ? `<h6>${esc(p.h)}</h6>` : `<ul>${p.ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('')}</div>
-        <div class="cols">
+        <div class="cols${b.sections?` wide`:``}">
           <div>${mem}</div>
           <div><h5>HIGHLIGHTS · 重要經歷</h5><ul class="hl">${b.highlights.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>
         </div>
